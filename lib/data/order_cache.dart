@@ -1,0 +1,49 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:path_provider/path_provider.dart';
+import 'package:sembast/sembast_io.dart';
+import 'package:sembast_web/sembast_web.dart';
+import '../model/order.dart';
+
+class OrderCache {
+  static final OrderCache instance = OrderCache._();
+  OrderCache._();
+
+  Database? _db;
+  final _store = intMapStoreFactory.store('order_cache');
+
+  Future<Database> get _database async {
+    if (_db != null) return _db!;
+    if (kIsWeb) {
+      _db = await databaseFactoryWeb.openDatabase('silog.db');
+    } else {
+      final dir = await getApplicationDocumentsDirectory();
+      _db = await databaseFactoryIo.openDatabase('${dir.path}/silog.db');
+    }
+    return _db!;
+  }
+
+  Future<void> simpanSemua(List<Order> orders) async {
+    final db = await _database;
+    await db.transaction((txn) async {
+      await _store.delete(txn);
+      for (final o in orders) {
+        if (o.id != null) {
+          await _store.record(o.id!).put(txn, o.toJson());
+        }
+      }
+    });
+  }
+
+  Future<List<Order>> ambilSemua() async {
+    final db = await _database;
+    final records = await _store.find(db);
+    return records
+        .map((r) => Order.fromJson({...r.value, 'id': r.key}))
+        .toList();
+  }
+
+  Future<void> kosongkan() async {
+    final db = await _database;
+    await _store.delete(db);
+  }
+}
