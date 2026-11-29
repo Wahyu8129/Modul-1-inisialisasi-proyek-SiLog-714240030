@@ -5,6 +5,7 @@ import '../model/pengiriman.dart';
 import '../widget/kartu_pengiriman.dart';
 import 'detail_pengiriman_page.dart';
 import 'form_pengiriman_page.dart';
+import 'order_page.dart';
 import 'stok_page.dart';
 
 class DaftarPengirimanPage extends StatefulWidget {
@@ -81,6 +82,17 @@ class _DaftarPengirimanPageState extends State<DaftarPengirimanPage> {
       appBar: AppBar(
         title: const Text('Daftar Pengiriman'),
         actions: [
+          // Modul 09: Tombol Navigasi ke OrderPage (Layanan Web REST API)
+          IconButton(
+            icon: const Icon(Icons.cloud_download_outlined),
+            tooltip: 'Order Layanan Web',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const OrderPage()),
+              );
+            },
+          ),
           // Langkah E: Tombol Navigasi ke StokPage
           IconButton(
             icon: const Icon(Icons.inventory_2_outlined),
