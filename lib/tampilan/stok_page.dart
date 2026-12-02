@@ -4,6 +4,7 @@ import '../data/preferensi.dart';
 import '../data/stok_repository.dart';
 import '../main.dart';
 import '../model/stok.dart';
+import 'pindai_stok_helper.dart';
 
 class StokPage extends StatefulWidget {
   const StokPage({super.key});
@@ -35,6 +36,7 @@ class _StokPageState extends State<StokPage> {
 
   Future<void> _muat() async {
     setState(() => _memuat = true);
+    await _repo.pastikanContohB1024(preferensi: _pref);
     _gudang = await _pref.ambilGudangTerakhir();
     final kataKunci = _cariC.text.trim();
     final data = await _repo.ambilSemua(
@@ -168,9 +170,10 @@ class _StokPageState extends State<StokPage> {
     );
   }
 
-  // Bantuan untuk pengujian Langkah F.2 (isi data contoh sekaligus 5 data)
+  // Bantuan untuk pengujian Langkah F.2 (isi data contoh sekaligus, termasuk B-1024)
   Future<void> _tambahDataContohBatch() async {
     final contohBarang = [
+      {'kode': 'B-1024', 'nama': 'Sepatu Lari Pria', 'jumlah': 10},
       {'kode': 'B-101', 'nama': 'Sepatu Olahraga', 'jumlah': 25},
       {'kode': 'B-102', 'nama': 'Kaos Katun Premium', 'jumlah': 50},
       {'kode': 'B-103', 'nama': 'Tas Ransel Laptop', 'jumlah': 30},
@@ -178,20 +181,34 @@ class _StokPageState extends State<StokPage> {
       {'kode': 'B-105', 'nama': 'Topi Baseball SiLog', 'jumlah': 40},
     ];
 
+    final ada = (await _repo.ambilSemua(kodeGudang: _gudang))
+        .map((s) => s.kodeBarang.toUpperCase())
+        .toSet();
+    int ditambah = 0;
+
     for (final c in contohBarang) {
+      final kode = (c['kode'] as String).toUpperCase();
+      if (ada.contains(kode)) continue;
       await _repo.simpan(Stok(
-        kodeBarang: c['kode'] as String,
+        kodeBarang: kode,
         namaBarang: c['nama'] as String,
         kodeGudang: _gudang,
         jumlah: c['jumlah'] as int,
         diperbaruiPada: DateTime.now(),
       ));
+      ditambah++;
     }
 
     await _muat();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('5 data stok contoh berhasil ditambahkan')),
+      SnackBar(
+        content: Text(
+          ditambah > 0
+              ? '$ditambah data stok contoh berhasil ditambahkan'
+              : 'Seluruh data stok contoh sudah tersedia di $_gudang',
+        ),
+      ),
     );
   }
 
@@ -250,6 +267,14 @@ class _StokPageState extends State<StokPage> {
       appBar: AppBar(
         title: Text('Stok Gudang $_gudang'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.qr_code_scanner),
+            tooltip: 'Pindai Kode Barang',
+            onPressed: () async {
+              final berubah = await jalankanPemindaianStok(context);
+              if (berubah) await _muat();
+            },
+          ),
           // Dropdown pemilih gudang
           PopupMenuButton<String>(
             tooltip: 'Pilih Gudang',
