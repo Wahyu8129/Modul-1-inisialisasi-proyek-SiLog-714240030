@@ -51,19 +51,22 @@ Berdasarkan keluaran `flutter --version` dan berkas `pubspec.lock`:
 2. **Pembuatan Layar Pemindaian (`lib/tampilan/pindai_page.dart`) & Integrasi Stok (Tahap 2 & 3):**
    * Membangun `PindaiPage` dengan `MobileScannerController(detectionSpeed: DetectionSpeed.noDuplicates)`, *debounce* 800 ms, penanganan `errorBuilder` 2 argumen, kontrol `PopScope`, tombol pindai di AppBar `DaftarPengirimanPage` dan `StokPage`, serta integrasi ke `StokRepository` (`+1` unit pada gudang aktif).
    * Memastikan barang contoh `B-1024` (*Sepatu Lari Pria*) tersedia di `GD-BDG`.
-   * **Screenshot Kode Terbaca & Daftar Hasil Pindai:** `[ISI SENDIRI: Lampirkan tangkapan layar utuh browser/emulator beserta kode program, nama, dan NIM]`
-   * **Screenshot Stok Bertambah di Gudang Aktif:** `[ISI SENDIRI: Lampirkan tangkapan layar Stok Gudang menunjukkan B-1024 bertambah +1]`
+   * **Screenshot `SS-01` — Kode Terbaca & Daftar Hasil Pindai:** `[ISI SENDIRI: Lampirkan SS-01_pindai_qr_b1024.png (jendela browser/emulator utuh beserta kode program, nama, dan NIM)]`
+   * **Screenshot `SS-02` — Stok Bertambah di Gudang Aktif:** `[ISI SENDIRI: Lampirkan SS-02_ringkasan_stok_bertambah.png (dialog ringkasan / Stok Gudang GD-BDG menampilkan B-1024 bertambah +1)]`
 3. **Layanan Lokasi (`lib/data/layanan_lokasi.dart`) & Peta Armada (`lib/tampilan/peta_armada_page.dart`) (Tahap 4 & 5):**
    * Menerapkan `LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 30))` dan enum `JenisGagalLokasi`.
    * Menampilkan marker Gudang Utama Bandung (`-6.8842, 107.5731`), marker posisi armada, *polyline*, jarak dalam km, peringatan jika ketelitian > 100 meter, dan atribusi OpenStreetMap.
-   * **Screenshot Koordinat & Ketelitian (Meter):** `[ISI SENDIRI: Lampirkan tangkapan layar Peta Armada menampilkan koordinat, ketelitian (m), dan jarak]`
-   * **Screenshot Posisi Armada dan Gudang di Peta Digital:** `[ISI SENDIRI: Lampirkan tangkapan layar peta dengan marker gudang, armada, dan garis jalur]`
+   * **Screenshot `SS-04` — Koordinat & Ketelitian (Meter):** `[ISI SENDIRI: Lampirkan SS-04_koordinat_ketelitian_browser.png]`
+   * **Screenshot `SS-05` — Posisi Armada dan Gudang di Peta Digital:** `[ISI SENDIRI: Lampirkan SS-05_peta_armada_gudang.png]`
 4. **Penanganan Penolakan Izin Kamera / Lokasi:**
    * Menghapus izin kamera/lokasi melalui ikon pengatur izin pada *address bar* browser, lalu memuat ulang halaman.
-   * **Screenshot Perilaku Aplikasi Saat Izin Ditolak:** `[ISI SENDIRI: Lampirkan tangkapan layar pesan error & tombol Coba lagi / Minta izin lagi tanpa crash]`
+   * **Screenshot `SS-03` — Izin Kamera Ditolak (Tanpa Crash):** `[ISI SENDIRI: Lampirkan SS-03_izin_kamera_ditolak.png]`
+   * **Screenshot `SS-06` — Izin Lokasi Ditolak (Tanpa Crash):** `[ISI SENDIRI: Lampirkan SS-06_izin_lokasi_ditolak.png]`
 5. **Koordinat Serah Terima & Foto Bukti (`lib/model/pengiriman.dart`, `lib/tampilan/detail_pengiriman_page.dart`) (Tahap 6 & 7):**
    * Menambahkan field `latTerima`, `lonTerima`, `ketelitianTerima`, `waktuTerima`, dan `fotoBuktiBase64` pada `Pengiriman` beserta `PengirimanRepository` di `silog.db`.
-   * **Screenshot Titik Serah Terima di Peta & Preview Foto Bukti:** `[ISI SENDIRI: Lampirkan tangkapan layar marker hijau di peta & preview foto bukti di Detail Pengiriman]`
+   * **Screenshot `SS-07a` & `SS-07b` — Status Diterima & Marker Titik Serah Terima di Peta:** `[ISI SENDIRI: Lampirkan SS-07a_detail_status_diterima.png dan SS-07b_marker_serah_terima_peta.png]`
+   * **Screenshot `SS-08` — Preview Foto Bukti Serah Terima:** `[ISI SENDIRI: Lampirkan SS-08_foto_bukti_serah_terima.png]`
+   * **Screenshot `SS-09` — Uji Banding Lokasi di Android:** `[ISI SENDIRI: Lampirkan SS-09_uji_android_lokasi_ketelitian.png]`
 
 ---
 
@@ -140,4 +143,4 @@ Berdasarkan keluaran `flutter --version` dan berkas `pubspec.lock`:
 
 ### 9. Tautan Repositori dan Riwayat Commit
 * **Tautan Repositori (Cabang Modul 10):** `https://github.com/Wahyu8129/Modul-1-inisialisasi-proyek-SiLog-714240030/tree/praktikum/modul-10`
-* **Screenshot Riwayat Commit (`git log` / GitHub):** `[ISI SENDIRI: Lampirkan tangkapan layar riwayat commit setelah push ke GitHub]`
+* **Screenshot Riwayat Commit (`SS-10`):** `[ISI SENDIRI: Lampirkan SS-10_riwayat_commit_github.png setelah push ke GitHub]`
